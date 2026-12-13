@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfin Lake — a dawn fishing game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="wrap">
+  <canvas id="lake" width="1280" height="800"></canvas>
+  <div id="hud">
+    <div class="pill" id="hud-day">Day 1 · Dawn</div>
+    <div class="pill" id="hud-coins">🪙 0</div>
+    <div class="pill" id="hud-catch">🎣 0 caught</div>
+    <div class="pill" id="hud-spot">Reed Shallows</div>
+  </div>
+  <div id="banner"></div>
+  <div id="panel"></div>
+  <div id="help">Move mouse to aim · hold click to charge the cast, release to throw · click fast on <b>!</b> to hook · hold / release to keep the fish in the green</div>
+  <nav id="tabs">
+    <button data-tab="fish" class="on">🎣 Fish</button>
+    <button data-tab="log">📖 Log &amp; Day's Worth</button>
+    <button data-tab="shop">🛒 Tackle Shop</button>
+    <button data-tab="spots">🗺 Spots</button>
+  </nav>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
