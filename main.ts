@@ -1,20 +1,26 @@
-// Lanternfin Lake entrypoint (Node 22, stdlib only): copy game/ + screenshots/ to
-// /output (MAKEFUN_OUTPUT_DIR outside the grader) and write dossier.json with
-// the vendored make.fun library, byte-identical to what the gate rebuilds.
+// Lanternfin Lake entrypoint, written for Node 22 with the standard library.
+// It copies the playable game and its screenshots into the output folder,
+// then asks the vendored make.fun helper to build the dossier manifest.
+// The manifest must stay byte-identical to what the grading gate rebuilds,
+// so the caps below mirror the competition limits exactly.
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, type DossierCaps } from './vendor/makefun-game.ts';
 
-const here = fileURLToPath(new URL('.', import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const repoRoot = fileURLToPath(new URL('.', import.meta.url));
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-mkdirSync(out, { recursive: true });
-cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
-mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) {
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+function copyTree(name: string): void {
+  const from = join(repoRoot, name);
+  if (!existsSync(from)) return;
+  mkdirSync(join(outputDir, name), { recursive: true });
+  cpSync(from, join(outputDir, name), { recursive: true });
 }
+
+mkdirSync(outputDir, { recursive: true });
+copyTree('game');
+copyTree('screenshots');
 
 const caps: DossierCaps = {
   text_max_bytes: 163840,
@@ -23,5 +29,6 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
-writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-console.log('dossier.json written to', out);
+const dossier = buildDossier(outputDir, caps);
+writeFileSync(join(outputDir, 'dossier.json'), dossier);
+console.log('Lanternfin Lake dossier written to', outputDir);
